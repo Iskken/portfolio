@@ -3,10 +3,9 @@
 export const site = {
   name: "Iskender Imanaliev",
   role: "ML engineer",
-  url: "https://iskender-imanaliev.vercel.app",
+  url: "https://www.imanaliev.dev",
   description:
     "ML engineer building models end to end, with a specialization in efficient and edge ML: quantization research, end-to-end ML systems, and deployment on small devices.",
-  // TODO(Iskender): add your CV as public/cv.pdf
   cvUrl: "/cv.pdf",
   email: "iimanaliev312@gmail.com",
   github: "https://github.com/Iskken",
