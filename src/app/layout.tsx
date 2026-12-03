@@ -1,61 +1,66 @@
 import type { Metadata } from "next";
-
-import { Footer } from "@/components/layout/footer";
-import { Navbar } from "@/components/layout/navbar";
+import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
+import { site } from "@/lib/site";
 import "./globals.css";
 
+const archivo = Archivo({
+  subsets: ["latin"],
+  variable: "--font-archivo",
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://iskender-imanaliev.vercel.app"),
+  metadataBase: new URL(site.url),
   title: {
-    default: "Iskender Imanaliev | Data Scientist Portfolio",
-    template: "%s | Iskender Imanaliev",
+    default: `${site.name} | ${site.role}`,
+    template: `%s | ${site.name}`,
   },
-  description:
-    "Portfolio for a computer science student and aspiring data scientist focused on Python, machine learning, SQL, Spring Boot, Docker, and AWS.",
+  description: site.description,
   keywords: [
-    "data scientist",
-    "computer science student",
+    "ML engineer",
     "machine learning",
+    "quantization",
+    "edge AI",
+    "embedded ML",
+    "TinyML",
     "Python",
-    "Spring Boot",
-    "SQL",
-    "Docker",
-    "AWS",
+    "PyTorch",
   ],
-  authors: [{ name: "Iskender Imanaliev" }],
+  authors: [{ name: site.name }],
   openGraph: {
-    title: "Iskender Imanaliev | Data Scientist Portfolio",
-    description:
-      "Projects, skills, and experience for internship and junior data/software roles.",
-    url: "https://iskender-imanaliev.vercel.app",
-    siteName: "Iskender Imanaliev Portfolio",
+    title: `${site.name} | ${site.role}`,
+    description: site.description,
+    url: site.url,
+    siteName: site.name,
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Iskender Imanaliev | Data Scientist Portfolio",
-    description:
-      "Computer science student building practical data science and backend projects.",
+    title: `${site.name} | ${site.role}`,
+    description: site.description,
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body
-        className="min-h-screen bg-zinc-950 font-sans text-zinc-100 antialiased"
-        suppressHydrationWarning
-      >
-        <Navbar />
+    <html lang="en" className={`${archivo.variable} ${plexMono.variable} scroll-smooth`}>
+      <body className="min-h-screen bg-paper font-sans text-ink antialiased" suppressHydrationWarning>
+        <SiteHeader />
         {children}
+        <SiteFooter />
         <Analytics />
-        <Footer />
       </body>
     </html>
   );
