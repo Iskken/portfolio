@@ -20,12 +20,13 @@ export const navigation = [
 ];
 
 export const now = [
+  "Building a RAG system for compliance checks",
   "Finishing quantization research",
-  "Designing an AI-enabled robot arm",
+  "Putting AI on my ESP32 robot arm",
 ];
 
 export const about =
-  "Computer Science Engineering student at BME (Budapest University of Technology and Economics), in the top 10% of the programme and graduating in 2027. Currently an AI Engineer Intern at Digital Energy AI, after internships in data science research and finance ML. Next, an MSc in embedded systems, to take compressed models onto real hardware.";
+  "Computer Engineering student at BME (Budapest University of Technology and Economics) on a Stipendium Hungaricum scholarship, with a 4.48/5.00 GPA (top 10% of the programme), graduating in February 2027. Currently an AI Engineering Intern at Digital Energy AI, after internships in data science research and finance ML. Next, an MSc in embedded systems, to take compressed models onto real hardware.";
 
 export type Figure = {
   src: string;
@@ -337,7 +338,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "How healthy-ageing narratives move between science, news, Reddit and YouTube, 2010–2025: topic modelling, sentiment and emotion, and lead–lag analysis.",
     result:
-      "1st Place and Special Recognition Award at the TDK Student Scientific Conference (2025), and 2nd Place at the EELISA Student Scientific Conference (2026). Across about 171,000 documents, the study found that influence between platforms is selective and topic-dependent, and that every platform frames longevity optimistically.",
+      "1st Place and the Heller Farkas Foundation Special Award at the BME Scientific Students' Conference (TDK, 2025), and 2nd Place at the EELISA Student Scientific Conference (2026). Across about 171,000 documents, the study found that influence between platforms is selective and topic-dependent, and that every platform frames longevity optimistically.",
     role: "Team lead, team of three",
     timeline: "2025 – 2026",
     stack: ["Python", "BERTopic", "Transformers", "statsmodels", "spaCy", "pandas"],
@@ -355,7 +356,7 @@ export const caseStudies: CaseStudy[] = [
       height: 960,
       size: "medium",
       alt: "The research team holding their award certificates at the TDK Scientific Conference, 2025.",
-      caption: "1st Place and Special Recognition Award, TDK BME Student Scientific Conference, 2025.",
+      caption: "1st Place and Heller Farkas Foundation Special Award, BME Scientific Students' Conference (TDK), 2025.",
     },
     chapters: [
       {
@@ -461,14 +462,7 @@ export const otherProjects = [
     title: "AI-enabled robot arm",
     status: "In progress",
     description:
-      "Designing a robot arm with an AI model embedded on it: the first project that takes the quantization work onto real hardware.",
-    href: null as string | null,
-  },
-  {
-    title: "Credit risk prediction pipeline",
-    status: "Prototype",
-    description:
-      "End-to-end ML prototype covering preprocessing, feature engineering, training and evaluation, served through REST API endpoints and containerized with Docker.",
+      "Built and programmed a robot arm with an ESP32, servos and 3D-printed parts. Next: running a quantized AI model on it, the first project that takes the quantization work onto real hardware.",
     href: null as string | null,
   },
 ];
@@ -476,46 +470,46 @@ export const otherProjects = [
 export type TimelineItem = {
   title: string;
   organization: string;
-  dates: string | null; // TODO(Iskender): add internship dates
+  dates: string | null;
   description: string;
 };
 
 export const experience: TimelineItem[] = [
   {
-    title: "AI Engineer Intern",
+    title: "AI Engineering Intern",
     organization: "Digital Energy AI",
-    dates: "Current",
+    dates: "Sep 2026 – Present",
     description:
       "Building a retrieval-augmented generation (RAG) system that fetches compliance regulations and checks them against the company's hazard library in its database.",
   },
   {
     title: "Data Science Research Intern",
-    organization: "HSDS-Lab",
-    dates: null,
+    organization: "HSDS-Lab, BME",
+    dates: "Jun 2025 – Present",
     description:
-      "Designed and automated Python ETL pipelines processing about 100k documents, and integrated LLM APIs for structured output generation and prompt engineering experiments.",
+      "Designed and maintain Python ETL pipelines that use SQL to query and stage about 100k documents across 15 years of data for NLP and LLM-based text analysis, with automated validation, deduplication and transformation.",
   },
   {
-    title: "Finance Data Science Intern",
+    title: "Data Science Intern",
     organization: "FinKell",
-    dates: null,
+    dates: "Jun – Aug 2025",
     description:
-      "Built a Python backend with REST APIs for an end-to-end credit risk prediction pipeline, containerized and deployed with Docker on AWS.",
+      "Built a Python backend with REST APIs for credit default risk prediction on about 40,000 loan records from 11 banks and micro-credit institutions: feature engineering, class-imbalance handling and probability calibration, SHAP to explain the key drivers, deployed with Docker on AWS.",
   },
 ];
 
 export const education: TimelineItem = {
-  title: "Computer Science Engineering BSc",
+  title: "BSc in Computer Engineering (Software Engineering)",
   organization: "BME",
-  dates: "2023 – 2027",
+  dates: "Sep 2023 – Feb 2027",
   description:
-    "Coursework in algorithms, databases, machine learning and software engineering. Top 10% of the programme by GPA.",
+    "GPA 4.48/5.00, top 10% of the programme. Full Stipendium Hungaricum government scholarship.",
 };
 
 export const awards = [
   {
-    title: "1st Place & Special Recognition Award",
-    event: "TDK BME Scientific Conference",
+    title: "1st Place & Heller Farkas Foundation Special Award",
+    event: "BME Scientific Students' Conference (TDK)",
     year: "2025",
     project: "Echoes of Longevity",
     image: { src: "/recognition-tdk.jpg", width: 1280, height: 960 },
