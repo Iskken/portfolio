@@ -21,16 +21,16 @@ export function Hero() {
 
       <div className="gutter pointer-events-none relative z-10 mx-auto flex h-full max-w-6xl flex-col justify-end pb-10 md:justify-center md:pb-0">
         <div className="max-w-xl space-y-5 md:space-y-6">
-          <p className="eyebrow">ML engineering · efficient &amp; edge ML</p>
+          <p className="eyebrow">ML engineer · Quantization · TinyML · Edge AI</p>
           <h1
             id="hero-headline"
             className="w-fit font-display text-[2.15rem] font-extrabold leading-[1.03] tracking-[-0.02em] sm:text-5xl lg:text-[4.2rem]"
           >
-            ML engineer making models <span className="text-orange">small enough</span> to run anywhere.
+            Making neural networks <span className="text-orange">small enough</span>{" "}for robots &amp; chips.
           </h1>
           <p className="max-w-md text-base leading-relaxed text-ink-soft sm:text-lg">
-            I build ML systems end to end, from data pipelines to deployed APIs, and research how to compress neural
-            networks so they run on edge devices.
+            I research how to quantize neural networks so they run on chips without a floating-point unit, and build
+            ML systems end to end, from data pipelines to deployed APIs.
           </p>
           <div className="pointer-events-auto flex flex-wrap gap-3">
             <a

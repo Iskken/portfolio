@@ -43,7 +43,18 @@ export default function Home() {
           <ul className="divide-y divide-line border-y border-line">
             {otherProjects.map((p) => (
               <li key={p.title} className="grid gap-2 py-5 sm:grid-cols-[16rem_7rem_1fr] sm:gap-6">
-                <span className="font-semibold">{p.title}</span>
+                {p.href ? (
+                  <a
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener"
+                    className="font-semibold underline decoration-orange/50 decoration-2 underline-offset-4 hover:text-orange"
+                  >
+                    {p.title} ↗
+                  </a>
+                ) : (
+                  <span className="font-semibold">{p.title}</span>
+                )}
                 <span className="font-mono text-xs uppercase tracking-[0.1em] text-orange sm:pt-1">{p.status}</span>
                 <span className="text-ink-soft">{p.description}</span>
               </li>
@@ -81,8 +92,8 @@ export default function Home() {
       </section>
 
       {/* Recognition */}
-      <Section eyebrow="Recognition" title="Awarded for research">
-        <div className="grid gap-6 sm:grid-cols-2">
+      <Section eyebrow="Recognition" title="Three research awards">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {awards.map((a, i) => (
             <Reveal key={a.title} delay={0.08 * i}>
               <figure className="overflow-hidden rounded-2xl border border-line bg-card">
@@ -91,7 +102,7 @@ export default function Home() {
                     src={a.image.src}
                     alt={`${a.title}, ${a.event} ${a.year}`}
                     fill
-                    sizes="(min-width: 640px) 50vw, 100vw"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     className="object-cover"
                   />
                 </div>

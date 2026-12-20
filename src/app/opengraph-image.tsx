@@ -5,7 +5,7 @@ import { ImageResponse } from "next/og";
 
 import { site } from "@/lib/site";
 
-export const alt = `${site.name} | ML engineer making models small enough to run anywhere`;
+export const alt = `${site.name} | ML engineer making neural networks small enough for robots & chips`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -101,24 +101,25 @@ export default async function Image() {
               textTransform: "uppercase",
             }}
           >
-            ML engineering · efficient & edge ML
+            Quantization · TinyML · Edge AI
           </div>
           <div
             style={{
               display: "flex",
               flexDirection: "column",
               marginTop: 26,
-              fontSize: 62,
+              fontSize: 54,
               fontWeight: 800,
               lineHeight: 1.08,
               letterSpacing: -1.2,
             }}
           >
             <div style={{ display: "flex" }}>ML engineer making</div>
+            <div style={{ display: "flex" }}>neural networks</div>
             <div style={{ display: "flex", whiteSpace: "nowrap" }}>
-              models&nbsp;<span style={{ color: C.orange }}>small enough</span>
+              <span style={{ color: C.orange }}>small enough</span>&nbsp;for
             </div>
-            <div style={{ display: "flex" }}>to run anywhere.</div>
+            <div style={{ display: "flex" }}>robots &amp; chips.</div>
           </div>
         </div>
 

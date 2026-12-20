@@ -80,6 +80,20 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </a>
           ))}
         </div>
+
+        {study.publications?.length ? (
+          <div className="mt-8 max-w-4xl">
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-ink-soft">Written up as</p>
+            <ul className="mt-3 divide-y divide-line border-y border-line">
+              {study.publications.map((pub) => (
+                <li key={pub.title} className="py-3">
+                  <p className="font-semibold">{pub.title}</p>
+                  <p className="mt-0.5 text-sm text-ink-soft">{pub.venue}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
       </header>
 
       {study.hero ? (

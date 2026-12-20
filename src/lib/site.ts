@@ -2,10 +2,10 @@
 
 export const site = {
   name: "Iskender Imanaliev",
-  role: "ML engineer",
+  role: "ML engineer · Quantization & edge AI",
   url: "https://www.imanaliev.dev",
   description:
-    "ML engineer building models end to end, with a specialization in efficient and edge ML: quantization research, end-to-end ML systems, and deployment on small devices.",
+    "ML engineer making neural networks small enough for robots and chips: quantization research, TinyML and edge AI, plus ML systems built end to end. 3× research award winner.",
   cvUrl: "/cv.pdf",
   email: "iimanaliev312@gmail.com",
   github: "https://github.com/Iskken",
@@ -19,13 +19,13 @@ export const navigation = [
 ];
 
 export const now = [
-  "Building a RAG system for compliance checks",
-  "Finishing quantization research",
-  "Putting AI on my ESP32 robot arm",
+  "Turning my quantization paper and thesis into a publication",
+  "Putting a quantized model on my ESP32 robot arm",
+  "RAG compliance checks at Digital Energy AI",
 ];
 
 export const about =
-  "Computer Engineering student at BME (Budapest University of Technology and Economics) on a Stipendium Hungaricum scholarship, with a 4.48/5.00 GPA (top 10% of the programme), graduating in February 2027. Currently an AI Engineering Intern at Digital Energy AI, after internships in data science research and finance ML. Next, an MSc in embedded systems, to take compressed models onto real hardware.";
+  "I make neural networks small enough to run on robots and chips. My BSc thesis studies post-training quantization in fixed-point networks, and my paper on quantization-aware training won 3rd Prize at the ELTE TDK in December 2026, my third research award. I study Computer Engineering at BME (Budapest University of Technology and Economics) on a Stipendium Hungaricum scholarship, with a 4.48/5.00 GPA (top 10% of the programme), graduating in February 2027, and work as an AI Engineering Intern at Digital Energy AI. Next, an MSc in embedded systems, to take compressed models onto real hardware.";
 
 export type Figure = {
   src: string;
@@ -70,6 +70,8 @@ export type CaseStudy = {
   timeline: string;
   stack: string[];
   links: { label: string; href: string }[];
+  /** Papers and theses that came out of the project */
+  publications?: { title: string; venue: string }[];
   problem: string;
   keyNumbers: { value: string; label: string }[];
   /** Large figure under the page header */
@@ -88,17 +90,27 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "quantization",
-    kind: "Research · BME Project Laboratory",
+    kind: "Research · Paper, 3rd Prize ELTE TDK 2026 · BSc thesis",
     title: "Adapting neural networks to quantized computations",
     shortTitle: "Fixed-point quantization",
     summary:
-      "Where quantization error comes from, from linear regression to CNNs, and which training methods remove it.",
+      "Where quantization error comes from, from linear regression to ResNet-20, and which training methods remove it. The basis of my BSc thesis and a TDK paper that won 3rd Prize at ELTE in 2026.",
     result:
-      "Per-tensor fixed-point formats match floating-point accuracy at 7 bits, against 10 to 12 bits for one global format. Trained with a clip-aware STE, a single global 4-bit format reaches 99.08% on MNIST, the accuracy of the floating-point model.",
-    role: "Researcher (supervised project laboratory)",
+      "3rd Prize, Computer Science Section, ELTE Faculty of Informatics TDK 2026, for the paper \"Quantization-Aware Training with a Piecewise-Linear Staircase Nonlinearity\". Per-tensor fixed-point formats match floating-point accuracy at 7 bits, against 10 to 12 bits for one global format. Trained with a clip-aware STE, a single global 4-bit format reaches 99.08% on MNIST, the accuracy of the floating-point model.",
+    role: "Researcher with a research partner, supervised by Dániel Hadházi (BME)",
     timeline: "March 2026 – present",
     stack: ["Python", "PyTorch", "NumPy", "scikit-learn"],
     links: [{ label: "Code on GitHub", href: "https://github.com/Iskken/fixed-point-quantization-nn" }],
+    publications: [
+      {
+        title: "Quantization-Aware Training with a Piecewise-Linear Staircase Nonlinearity",
+        venue: "TDK paper, with A. Maksatbek uulu · 3rd Prize, Computer Science Section, ELTE IK Autumn 2026 TDK",
+      },
+      {
+        title: "Post-training quantization in resource efficient neural networks",
+        venue: "BSc thesis, BME, December 2026 · supervisor: Dániel Hadházi",
+      },
+    ],
     problem:
       "Many embedded chips have no floating-point unit, so a model has to run in fixed-point arithmetic: every weight and activation is stored as an integer with a fixed number of bits after the binary point. Rounding onto that coarse grid costs accuracy, and training directly on the grid can stall. The project measures where the error arises at each step, from linear regression to MLPs and CNNs, and which adaptation removes it.",
     keyNumbers: [
@@ -210,6 +222,34 @@ export const caseStudies: CaseStudy[] = [
         ],
         takeaway: "With a clip-aware STE, one 4-bit format reaches float accuracy on MNIST.",
       },
+      {
+        title: "ResNet-20 at 2 bits: smoother rounding does not help",
+        body: [
+          "The TDK paper scales the question up to ResNet-20 on CIFAR-10, with 2-bit weights and activations. The idea: replace hard rounding during training with a piecewise-linear staircase that starts smooth and sharpens toward rounding, so gradients are exact instead of the straight-through estimator's approximation. Both methods use the same quantizer and got the same tuning effort.",
+          "The answer is a clear negative result. On fresh seeds the staircase reaches 83.28% test accuracy against 90.03% for the plain STE. The staircase fits the training images almost as well as the STE while it is in use (95.36%), but once the network is rounded for deployment it drops to 89.05%, against 97.14% for the STE: every later layer and BatchNorm statistic adapted to the smooth function, not to the rounding that actually runs. Element-wise gradient scaling (EWGS) and differentiable soft quantization (DSQ) did not beat the STE either. Re-estimating BatchNorm statistics with rounding before evaluation turned out to matter for every method.",
+          "To isolate the effect, I built a layer-by-layer version: the 18 convolutions are quantized one after another, only the current layer uses the staircase, the earlier ones are frozen at exact rounding and the later ones train with the STE. I also ran all of the 2-bit experiments.",
+        ],
+        figures: [
+          {
+            src: "/work/quantization/ste-vs-staircase-2bit.png",
+            size: "medium",
+            width: 1480,
+            height: 790,
+            alt: "Accuracy over 120 epochs for ResNet-20 at 2 bits. Left, the STE: validation accuracy rises to 90.88%. Right, the staircase: training accuracy stays above 90% but validation accuracy with hard rounding ends at 79.34%.",
+            caption:
+              "Seed-0 tuning runs at 2 bits. Left, the STE reaches 90.88% validation accuracy. Right, the staircase fits the training data well with its smooth function (green, red), but with the hard rounding that is deployed (blue, orange) it ends at 79.34%.",
+          },
+          {
+            src: "/work/quantization/layerwise-staircase.png",
+            width: 2000,
+            height: 448,
+            alt: "Diagram of one stage of layer-by-layer training: earlier layers frozen at exact rounding, layer k trained with the staircase and its exact gradient, later layers trained with the STE.",
+            caption:
+              "Layer-by-layer staircase training, one stage. Grey layers are frozen at exact rounding, the orange layer uses the staircase with its exact gradient, blue layers train with the STE.",
+          },
+        ],
+        takeaway: "At 2 bits the STE beats the exact staircase gradient, 90.03% to 83.28%.",
+      },
     ],
     learned: [
       "Where the error comes from changes with the model: in linear regression it follows the input variance; in CNNs it follows the mismatch between tensor scales.",
@@ -217,7 +257,7 @@ export const caseStudies: CaseStudy[] = [
       "Normalization layers do not close the gap between global and per-tensor formats after training, but quantization-aware training does.",
     ],
     next:
-      "Test the findings on deeper networks and measure the cost of per-tensor formats on real integer hardware, starting with the robot arm.",
+      "Turn the paper and thesis into a publication, and measure the cost of per-tensor formats on real integer hardware, starting with the ESP32 robot arm.",
   },
   {
     slug: "glassboxml",
@@ -458,11 +498,11 @@ export const caseStudies: CaseStudy[] = [
 
 export const otherProjects = [
   {
-    title: "AI-enabled robot arm",
+    title: "Berkut, an AI-enabled robot arm",
     status: "In progress",
     description:
       "Built and programmed a robot arm with an ESP32, servos and 3D-printed parts. Next: running a quantized AI model on it, the first project that takes the quantization work onto real hardware.",
-    href: null as string | null,
+    href: "https://github.com/Iskken/berkut" as string | null,
   },
 ];
 
@@ -506,6 +546,13 @@ export const education: TimelineItem = {
 };
 
 export const awards = [
+  {
+    title: "3rd Prize, Computer Science Section",
+    event: "ELTE Faculty of Informatics Students' Research Conference (TDK)",
+    year: "2026",
+    project: "Quantization-aware training",
+    image: { src: "/recognition-elte-tdk.jpg", width: 910, height: 1287 },
+  },
   {
     title: "1st Place & Heller Farkas Foundation Special Award",
     event: "BME Scientific Students' Conference (TDK)",
