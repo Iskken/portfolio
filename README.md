@@ -1,58 +1,29 @@
-# Data Scientist Portfolio
+# imanaliev.dev
 
-A polished dark-first personal portfolio for a computer science student and aspiring data scientist. Built with Next.js App Router, TypeScript, Tailwind CSS, shadcn-style UI primitives, lucide-react icons, and subtle framer-motion animations.
+Personal site of Iskender Imanaliev, an ML engineer making neural networks small enough for robots and chips: quantization research, TinyML and edge AI.
 
-## Tech Stack
+Live at [imanaliev.dev](https://www.imanaliev.dev), deployed on Vercel.
 
-- Next.js 16 App Router
-- TypeScript
+## Stack
+
+- Next.js 16 (App Router), React 19, TypeScript
 - Tailwind CSS 4
-- shadcn/ui-compatible reusable components
-- lucide-react
-- framer-motion
+- three.js for the robot-arm hero scene
+- framer-motion for reveal animations
 
-## Getting Started
+## Editing content
 
-Install dependencies:
+All copy lives in `src/lib/site.ts`: the hero "now" line, about text, case studies, experience and awards. Pages and components only render it.
+
+- Case study figures: `public/work/<slug>/`
+- Award photos and the CV: `public/`
+- Social preview image: `src/app/opengraph-image.tsx`
+
+## Development
 
 ```bash
 npm install
-```
-
-Run the development server:
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
-
-## Available Scripts
-
-```bash
-npm run dev
+npm run dev     # http://localhost:3000
 npm run build
 npm run lint
-npm run start
 ```
-
-## Project Structure
-
-```text
-src/
-  app/
-    globals.css
-    layout.tsx
-    page.tsx
-  components/
-    animations/
-    layout/
-    sections/
-    shared/
-    ui/
-  lib/
-    data.ts
-    utils.ts
-```
-
-Portfolio content is centralized in `src/lib/data.ts`. Replace placeholder names, links, project URLs, and contact details there first.
