@@ -24,7 +24,7 @@ export const navigation = [
 
 export const newsletter = {
   /** From buttondown.com. The signup form stays hidden while this is empty. */
-  buttondownUsername: "",
+  buttondownUsername: "iskender",
   title: "Get the next write-up by email",
   description: "One long post a month on quantization, TinyML and robots, with the numbers, including what did not work.",
   note: "You will get an email to confirm. Unsubscribe any time.",
