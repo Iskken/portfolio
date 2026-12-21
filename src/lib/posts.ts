@@ -8,6 +8,8 @@ export type PostMetadata = {
   description: string;
   /** YYYY-MM-DD */
   date: string;
+  /** Drafts show up in `npm run dev` only */
+  draft?: boolean;
 };
 
 export type Post = PostMetadata & { slug: string };
@@ -19,7 +21,7 @@ export function importPost(slug: string): Promise<PostModule> {
   return import(`@/content/blog/${slug}.mdx`);
 }
 
-/** All posts, newest first. Read at build time. */
+/** All published posts, newest first. Read at build time. */
 export async function getPosts(): Promise<Post[]> {
   const files = await readdir(join(process.cwd(), "src/content/blog"));
   const posts = await Promise.all(
@@ -31,7 +33,9 @@ export async function getPosts(): Promise<Post[]> {
         return { slug, ...metadata };
       }),
   );
-  return posts.sort((a, b) => b.date.localeCompare(a.date));
+  return posts
+    .filter((p) => !p.draft || process.env.NODE_ENV === "development")
+    .sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export function formatDate(date: string) {
