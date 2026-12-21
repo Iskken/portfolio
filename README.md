@@ -1,6 +1,6 @@
 # imanaliev.dev
 
-Personal site of Iskender Imanaliev, an ML engineer making neural networks small enough for robots and chips: quantization research, TinyML and edge AI.
+Personal site of Iskender Imanaliev, an ML engineer making neural networks small enough to run on robots and chips: quantization research, TinyML and edge AI.
 
 Live at [imanaliev.dev](https://www.imanaliev.dev), deployed on Vercel.
 
@@ -15,6 +15,8 @@ Live at [imanaliev.dev](https://www.imanaliev.dev), deployed on Vercel.
 
 All copy lives in `src/lib/site.ts`: the hero "now" line, about text, case studies, experience and awards. Pages and components only render it.
 
+- Blog posts: one `.mdx` file each in `src/content/blog/`. The file name is the URL, and `metadata` at the top sets the title, description and date. Posts with `draft: true` only show in `npm run dev`
+- Email signup: set `newsletter.buttondownUsername` in `src/lib/site.ts`. The form is hidden while it is empty
 - Case study figures: `public/work/<slug>/`
 - Award photos and the CV: `public/`
 - Social preview image: `src/app/opengraph-image.tsx`

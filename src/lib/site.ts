@@ -3,9 +3,11 @@
 export const site = {
   name: "Iskender Imanaliev",
   role: "ML engineer · Quantization & edge AI",
+  /** The one line used everywhere: LinkedIn, GitHub and search results */
+  oneLiner: "ML engineer making neural networks small enough to run on robots and chips",
   url: "https://www.imanaliev.dev",
   description:
-    "ML engineer making neural networks small enough for robots and chips: quantization research, TinyML and edge AI, plus ML systems built end to end. 3× research award winner.",
+    "Iskender Imanaliev is an ML engineer making neural networks small enough to run on robots and chips. Quantization, TinyML and edge AI. 3× research award winner.",
   cvUrl: "/cv.pdf",
   email: "iimanaliev312@gmail.com",
   github: "https://github.com/Iskken",
@@ -15,8 +17,51 @@ export const site = {
 export const navigation = [
   { label: "Work", href: "/#work" },
   { label: "Experience", href: "/#experience" },
+  { label: "Blog", href: "/blog" },
+  { label: "Work with me", href: "/work-with-me" },
   { label: "Contact", href: "/#contact" },
 ];
+
+export const newsletter = {
+  /** From buttondown.com. The signup form stays hidden while this is empty. */
+  buttondownUsername: "iskender",
+  title: "Get the next write-up by email",
+  description: "One long post a month on quantization, TinyML and robots, with the numbers, including what did not work.",
+  note: "You will get an email to confirm. Unsubscribe any time.",
+};
+
+export const blog = {
+  title: "Blog",
+  heading: "Notes on making models smaller",
+  description: "Experiments in quantization, TinyML and robotics, with the numbers, including the ones that did not work.",
+};
+
+export const workWithMe = {
+  title: "Work with me",
+  heading: "Talks, workshops and freelance edge ML",
+  description: "I help people run neural networks on small hardware, by explaining how it works or by building it with them.",
+  offers: [
+    {
+      title: "Talks",
+      description: "For meetups, conferences and university groups, based on experiments I ran myself.",
+      topics: [
+        "Why a model that fits on a GPU does not fit on a chip",
+        "What 2-bit quantization taught us about the straight-through estimator",
+      ],
+    },
+    {
+      title: "Workshops",
+      description: "Hands-on sessions for students and engineering teams, with code to take home.",
+      topics: ["Fixed-point quantization from scratch", "Post-training quantization and quantization-aware training in PyTorch"],
+    },
+    {
+      title: "Freelance edge ML",
+      description: "Small, well-defined projects for teams that need a model to be smaller or cheaper to run.",
+      topics: ["Finding how few bits your model needs", "Quantization-aware training when rounding costs too much accuracy"],
+    },
+  ],
+  contact: "Send me the topic or problem, your timeline, and the hardware if there is any.",
+};
 
 export const now = [
   "Turning my quantization paper and thesis into a publication",

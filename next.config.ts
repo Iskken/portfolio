@@ -1,7 +1,11 @@
+import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
 };
 
-export default nextConfig;
+// Blog posts in src/content/blog are MDX files
+const withMDX = createMDX({});
+
+export default withMDX(nextConfig);
