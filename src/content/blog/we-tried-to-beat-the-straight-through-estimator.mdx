@@ -1,0 +1,59 @@
+export const metadata = {
+  title: "We tried to beat the straight-through estimator. We lost.",
+  description:
+    "A smoother way to train a 2-bit ResNet-20 sounded better than the usual trick. It scored 83.28% against 90.03%. Here is what went wrong.",
+  date: "2026-12-21",
+};
+
+Rounding has a useless gradient. It is zero almost everywhere, so if you put rounding inside a neural network and train it, nothing moves.
+
+The usual fix is the straight-through estimator, or STE. You round in the forward pass, then pretend in the backward pass that you did not. The gradient is wrong, but the network trains.
+
+A research partner and I wanted to replace that trick with something exact. It did not work, and the reason is more useful than the score.
+
+## The idea: a staircase that sharpens
+
+Instead of hard rounding, we trained with a piecewise-linear staircase. At the start it is the identity, so it is easy to train through. Over the epochs it sharpens until it is close to real rounding. Because it has a real slope everywhere, its gradient is exact.
+
+<Figure
+  src="/work/quantization/staircase.png"
+  width={1400}
+  height={675}
+  alt="Left: the staircase function for several sharpness values approaching rounding. Right: the slope used in the backward pass for three gradient variants."
+  caption="Left: the staircase sharpens from the identity toward rounding as α grows. Right: the slope used in the backward pass for three variants."
+/>
+
+We tested it on ResNet-20 and CIFAR-10 with 2-bit weights and activations. Both methods used the same quantizer and got the same tuning effort. We chose settings on validation data and took the final numbers from fresh seeds.
+
+## The result
+
+- Straight-through estimator: **90.03%** test accuracy
+- Our staircase: **83.28%** test accuracy
+
+We also tried two published alternatives to the plain STE, element-wise gradient scaling (EWGS) and differentiable soft quantization (DSQ). Neither beat it either.
+
+## What went wrong
+
+The staircase was not bad at learning. While it was in use, the network fit the training images almost as well as the STE did, at 95.36%.
+
+The problem came at the end. A chip does not run a smooth staircase, it rounds. When we switched to real rounding, the staircase network's training accuracy fell to 89.05%. The STE network, which had seen real rounding in every forward pass, was at 97.14%.
+
+<Figure
+  src="/work/quantization/ste-vs-staircase-2bit.png"
+  width={1480}
+  height={790}
+  alt="Accuracy over 120 epochs for ResNet-20 at 2 bits. Left, the STE: validation accuracy rises to 90.88%. Right, the staircase: training accuracy stays above 90% but validation accuracy with hard rounding ends at 79.34%."
+  caption="Tuning runs at 2 bits. Left, the STE. Right, the staircase: it fits the data with its smooth function (green, red), but not with the rounding that is deployed (blue, orange)."
+/>
+
+Every later layer, and every BatchNorm statistic, had adapted to the smooth function. We had trained a very good network for an operation that nobody was going to run.
+
+> An exact gradient of the wrong function lost to a wrong gradient of the right one.
+
+## What I took from it
+
+- **Train with the operation you deploy.** At 2 bits, a small mismatch in the forward pass costs more than a crude gradient.
+- **Re-estimate BatchNorm statistics with real rounding before you evaluate.** This mattered for every method we tried.
+- **Tune the baseline as hard as your own idea.** With a weaker STE, we could have fooled ourselves.
+
+The [case study](/work/quantization) has the rest of the project, and the [code and per-run results](https://github.com/Iskken/fixed-point-quantization-nn/tree/main/piecewise_nonlinearity) are on GitHub. If you have made a smooth quantizer work at 2 bits, I would like to hear how.

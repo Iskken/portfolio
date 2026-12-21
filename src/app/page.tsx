@@ -1,16 +1,33 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
 import { Reveal } from "@/components/animations/reveal";
 import { Hero } from "@/components/hero/hero";
+import { NewsletterSignup } from "@/components/newsletter/newsletter-signup";
 import { Section } from "@/components/shared/section";
-import { about, awards, caseStudies, education, experience, otherProjects, site } from "@/lib/site";
+import { about, awards, caseStudies, education, experience, newsletter, otherProjects, site } from "@/lib/site";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+// Tells search engines which profiles belong to the same person
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  url: site.url,
+  image: `${site.url}/profile.jpg`,
+  jobTitle: "ML engineer",
+  description: site.description,
+  sameAs: [site.github, site.linkedin],
+};
 
 export default function Home() {
   const [lead, ...rest] = caseStudies;
 
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       <Hero />
 
       {/* About */}
@@ -117,6 +134,12 @@ export default function Home() {
           ))}
         </div>
       </Section>
+
+      {newsletter.buttondownUsername ? (
+        <section className="gutter mx-auto max-w-6xl pb-20 sm:pb-28">
+          <NewsletterSignup />
+        </section>
+      ) : null}
 
       {/* Contact */}
       <section id="contact" className="bg-ink text-paper">

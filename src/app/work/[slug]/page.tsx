@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { Reveal } from "@/components/animations/reveal";
 import { FixedPointDemo } from "@/components/work/fixed-point-demo";
 import { LeadLagMap } from "@/components/work/lead-lag-map";
+import { pageMetadata } from "@/lib/metadata";
 import { caseStudies, getCaseStudy, getNextCaseStudy, type Chapter, type Figure } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -18,11 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study) return {};
-  return {
-    title: study.title,
-    description: study.summary,
-    openGraph: { title: study.title, description: study.summary },
-  };
+  return pageMetadata({ title: study.title, description: study.summary, path: `/work/${slug}` });
 }
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
