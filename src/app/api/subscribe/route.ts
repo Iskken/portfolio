@@ -11,6 +11,9 @@ const MESSAGES: Record<string, string> = {
     "This address is already on the list. If you haven't confirmed yet, look for the first email.",
   subscriber_suppressed: "This address unsubscribed earlier, so it has to be added again on Buttondown.",
   rate_limited: "Too many tries in a row. Please wait a minute and try again.",
+  ip_address_spammy: "Buttondown's spam filter stopped this signup. Please use the link to subscribe on Buttondown.",
+  email_blocked: "Buttondown's spam filter stopped this signup. Please use the link to subscribe on Buttondown.",
+  subscriber_blocked: "Buttondown's spam filter stopped this signup. Please use the link to subscribe on Buttondown.",
 };
 const FALLBACK = "Something went wrong. Please try again in a minute.";
 
@@ -43,5 +46,9 @@ export async function POST(request: Request) {
   const error = await res.json().catch(() => ({}));
   const code = typeof error.code === "string" ? error.code : `http_${res.status}`;
   if (!MESSAGES[code]) console.error("Buttondown signup failed", res.status, JSON.stringify(error));
-  return Response.json({ code, message: MESSAGES[code] ?? FALLBACK }, { status: res.status >= 500 ? 502 : 400 });
+  // The code is shown with the general message, so a new kind of failure can be looked up
+  return Response.json(
+    { code, message: MESSAGES[code] ?? `${FALLBACK} (Buttondown: ${code})` },
+    { status: res.status >= 500 ? 502 : 400 },
+  );
 }
