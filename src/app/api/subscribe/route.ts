@@ -11,9 +11,9 @@ const MESSAGES: Record<string, string> = {
     "This address is already on the list. If you haven't confirmed yet, look for the first email.",
   subscriber_suppressed: "This address unsubscribed earlier, so it has to be added again on Buttondown.",
   rate_limited: "Too many tries in a row. Please wait a minute and try again.",
-  ip_address_spammy: "Buttondown's spam filter stopped this signup. Please use the link to subscribe on Buttondown.",
-  email_blocked: "Buttondown's spam filter stopped this signup. Please use the link to subscribe on Buttondown.",
-  subscriber_blocked: "Buttondown's spam filter stopped this signup. Please use the link to subscribe on Buttondown.",
+  ip_address_spammy: "Buttondown's spam filter stopped this signup. You can still sign up directly:",
+  email_blocked: "Buttondown's spam filter stopped this signup. You can still sign up directly:",
+  subscriber_blocked: "Buttondown's spam filter stopped this signup. You can still sign up directly:",
 };
 const FALLBACK = "Something went wrong. Please try again in a minute.";
 
